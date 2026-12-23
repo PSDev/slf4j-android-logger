@@ -1,6 +1,16 @@
 Change Log
 ==========
 
+Version 2.0.0 *(unreleased)*
+--------------------------------
+
+* Requires SLF4J 2.0.x. Apps on SLF4J 1.7.x have to stay on version 1.0.5
+* Requires Android 7.0 (API 24) and is published as AAR instead of JAR
+* Added support for the fluent logging API of SLF4J 2
+* Removed the `org.slf4j.impl` binding classes, SLF4J now finds the library through `ServiceLoader`
+* Fixed missing caller information for loggers named after an inner class
+* Fixed an exception for logger names containing regex characters
+
 Version 1.0.5 *(2016-04-23)*
 --------------------------------
 
