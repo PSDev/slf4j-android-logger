@@ -1,4 +1,4 @@
-slf4j-android-logger  [![Build Status](https://ci.psdev.de/job/PSDevSLF4JAndroidLogger/badge/icon)](https://ci.psdev.de/job/PSDevSLF4JAndroidLogger/) [![Maven Central](https://maven-badges.herokuapp.com/maven-central/de.psdev.slf4j-android-logger/slf4j-android-logger/badge.svg)](https://maven-badges.herokuapp.com/maven-central/de.psdev.slf4j-android-logger/slf4j-android-logger)
+slf4j-android-logger  [![Build](https://github.com/PSDev/slf4j-android-logger/actions/workflows/build.yml/badge.svg)](https://github.com/PSDev/slf4j-android-logger/actions/workflows/build.yml) [![Maven Central](https://img.shields.io/maven-central/v/de.psdev.slf4j-android-logger/slf4j-android-logger)](https://central.sonatype.com/artifact/de.psdev.slf4j-android-logger/slf4j-android-logger)
 ==============
 
 This library is based on the official slf4j-android implementation but with some differences.
@@ -24,24 +24,37 @@ de.psdev.slf4j.android.logger.logTag=MyAwesomeApp
 de.psdev.slf4j.android.logger.defaultLogLevel=DEBUG
 ```
 
+Compatibility
+-------------
+
+| slf4j-android-logger | SLF4J | Android          | Packaging |
+|----------------------|-------|------------------|-----------|
+| 2.x                  | 2.0.x | 7.0+ (API 24)    | AAR       |
+| 1.x                  | 1.7.x | any              | JAR       |
+
+The versions cannot be mixed: SLF4J 2 ignores version 1.x of this library, and SLF4J 1.7 ignores version 2.x.
+
 Download
 --------
 
-Download [the latest JAR][1] or grab via Maven:
-
-```xml
-<dependency>
-  <groupId>de.psdev.slf4j-android-logger</groupId>
-  <artifactId>slf4j-android-logger</artifactId>
-  <version>1.0.5</version>
-</dependency>
+```kotlin
+dependencies {
+    implementation("de.psdev.slf4j-android-logger:slf4j-android-logger:2.0.0")
+}
 ```
 
+Building
+--------
+
+`./gradlew build` needs JDK 21 and an Android SDK. The `sample` app is minified by R8 and shows that the library works in a release build.
+
+To release, set `VERSION_NAME` in `gradle.properties` and run `./gradlew publishToMavenCentral`. This needs a GPG key and
+a [Central Portal](https://central.sonatype.com) token in `mavenCentralUsername` and `mavenCentralPassword`.
 
 Credits
 -------
 
-This library is based upon the official [slf4j-android][2] implementation.
+This library is based upon the official slf4j-android implementation.
 
 Contributors
 ------------
@@ -67,5 +80,3 @@ License
     See the License for the specific language governing permissions and
     limitations under the License.
 
-[1]: http://repository.sonatype.org/service/local/artifact/maven/redirect?r=central-proxy&g=de.psdev&a=slf4j-android-logger&v=LATEST
-[2]: https://github.com/qos-ch/slf4j/tree/master/slf4j-android

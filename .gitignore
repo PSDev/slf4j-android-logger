@@ -11,8 +11,12 @@
 
 # Build Output #
 ################
+build
 target
 bin
+.gradle
+local.properties
+.kotlin
 
 # Android #
 ###########
