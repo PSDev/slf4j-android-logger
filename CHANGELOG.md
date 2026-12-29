@@ -1,7 +1,7 @@
 Change Log
 ==========
 
-Version 2.0.0 *(unreleased)*
+Version 2.0.0 *(2026-12-29)*
 --------------------------------
 
 * Requires SLF4J 2.0.x. Apps on SLF4J 1.7.x have to stay on version 1.0.5
